@@ -10,7 +10,8 @@
       "Bash(psql:*)",
       "Bash(mix ecto.migrations:*)",
       "Bash(curl:*)",
-      "Bash(chmod:*)"
+      "Bash(chmod:*)",
+      "Bash(mix phx.gen.context:*)"
     ]
   }
 }
