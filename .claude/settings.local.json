@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pg_ctl status:*)",
+      "Bash(pg_ctl start:*)",
+      "Bash(lsof:*)",
+      "Bash(echo:*)",
+      "Bash(pg_ctl:*)",
+      "Bash(mix ecto.migrate:*)",
+      "Bash(psql:*)",
+      "Bash(mix ecto.migrations:*)",
+      "Bash(curl:*)",
+      "Bash(chmod:*)"
+    ]
+  }
+}
