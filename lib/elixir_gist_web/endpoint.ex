@@ -51,5 +51,17 @@ defmodule ElixirGistWeb.Endpoint do
   plug Plug.MethodOverride
   plug Plug.Head
   plug Plug.Session, @session_options
+
+  # Ignore Chrome DevTools well-known requests
+  plug :ignore_chrome_devtools
+
   plug ElixirGistWeb.Router
+
+  defp ignore_chrome_devtools(%{path_info: [".well-known", "appspecific", "com.chrome.devtools.json"]} = conn, _opts) do
+    conn
+    |> Plug.Conn.send_resp(204, "")
+    |> Plug.Conn.halt()
+  end
+
+  defp ignore_chrome_devtools(conn, _opts), do: conn
 end
