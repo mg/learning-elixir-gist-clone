@@ -78,6 +78,10 @@ defmodule ElixirGistWeb.Layouts do
       </div>
     </main>
 
+    <footer class="dock [h-120px] sm:footer-horizontal bg-neutral text-neutral-content py-4 justify-center">
+      footer
+    </footer>
+
     <.flash_group flash={@flash} />
     """
   end
