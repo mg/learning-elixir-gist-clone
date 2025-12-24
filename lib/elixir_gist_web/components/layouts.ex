@@ -59,8 +59,15 @@ defmodule ElixirGistWeb.Layouts do
             tabindex="-1"
             class="menu menu-sm dropdown-content bg-base-300 rounded-box z-1 mt-3 w-auto p-2 shadow"
           >
-            <li><a>Settings</a></li>
-            <li><a>Logout</a></li>
+            <%= if @current_scope do %>
+              <li><a href={~p"/users/settings"}>{@current_scope.user.email}</a></li>
+              <li><a href="#">Your gists</a></li>
+              <li><a href="#">Saved gists</a></li>
+              <li><.link href={~p"/users/log-out"} method="DELETE">Sign out</.link></li>
+            <% else %>
+              <li><a href={~p"/users/log-in"}>Sign in</a></li>
+              <li><a href={~p"/users/register"}>Register</a></li>
+            <% end %>
           </ul>
         </div>
       </div>
