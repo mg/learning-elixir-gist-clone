@@ -72,10 +72,8 @@ defmodule ElixirGistWeb.Layouts do
         </div>
       </div>
     </header>
-    <main class="px-4 py-20 sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-2xl space-y-4">
-        {render_slot(@inner_block)}
-      </div>
+    <main>
+      {render_slot(@inner_block)}
     </main>
 
     <footer class="dock [h-120px] sm:footer-horizontal bg-neutral text-neutral-content py-4 justify-center">
