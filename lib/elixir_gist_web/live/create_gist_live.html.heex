@@ -5,6 +5,11 @@
         this.el.addEventListener("input", () => {
           this.updateLineNumbers()
         })
+
+        this.el.addEventListener("scroll", () => {
+          const lineNumbersText = document.querySelector("#line-numbers")
+          lineNumbersText.scrollTop = this.el.scrollTop
+        })
         this.updateLineNumbers()
       },
 
@@ -36,8 +41,8 @@
         autocomplete="off"
         phx-debounce="blur"
       />
-      <div id="gist-wrapper" class="flex w-full border" phx-update="ignore">
-        <div class="fieldset mb-4">
+      <div id="gist-wrapper" class="flex w-full border w-full" phx-update="ignore">
+        <div class="fieldset mb-2">
           <textarea id="line-numbers" class="py-4" readonly>
             <%= "1\n" %>
           </textarea>
@@ -51,6 +56,7 @@
           spellcheck="false"
           autocomplete="off"
           class="h-[300px] w-full resize-none p-4 focus:ring-0 focus:outline-none"
+          fieldset_class="w-full"
           phx-debounce="blur"
         />
       </div>

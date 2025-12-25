@@ -175,6 +175,7 @@ defmodule ElixirGistWeb.CoreComponents do
   attr :options, :list, doc: "the options to pass to Phoenix.HTML.Form.options_for_select/2"
   attr :multiple, :boolean, default: false, doc: "the multiple flag for select inputs"
   attr :class, :any, default: nil, doc: "the input class to use over defaults"
+  attr :fieldset_class, :any, default: nil, doc: "the fieldset class to use over defaults"
   attr :error_class, :any, default: nil, doc: "the input error class to use over defaults"
 
   attr :rest, :global,
@@ -205,7 +206,7 @@ defmodule ElixirGistWeb.CoreComponents do
       end)
 
     ~H"""
-    <div class="fieldset mb-2">
+    <.fieldset fieldset_class={@fieldset_class}>
       <label>
         <input
           type="hidden"
@@ -227,13 +228,13 @@ defmodule ElixirGistWeb.CoreComponents do
         </span>
       </label>
       <.error :for={msg <- @errors}>{msg}</.error>
-    </div>
+    </.fieldset>
     """
   end
 
   def input(%{type: "select"} = assigns) do
     ~H"""
-    <div class="fieldset mb-2">
+    <.fieldset fieldset_class={@fieldset_class}>
       <label>
         <span :if={@label} class="label mb-1">{@label}</span>
         <select
@@ -248,13 +249,13 @@ defmodule ElixirGistWeb.CoreComponents do
         </select>
       </label>
       <.error :for={msg <- @errors}>{msg}</.error>
-    </div>
+    </.fieldset>
     """
   end
 
   def input(%{type: "textarea"} = assigns) do
     ~H"""
-    <div class="fieldset mb-2">
+    <.fieldset fieldset_class={@fieldset_class}>
       <label>
         <span :if={@label} class="label mb-1">{@label}</span>
         <textarea
@@ -268,14 +269,14 @@ defmodule ElixirGistWeb.CoreComponents do
         >{Phoenix.HTML.Form.normalize_value("textarea", @value)}</textarea>
       </label>
       <.error :for={msg <- @errors}>{msg}</.error>
-    </div>
+    </.fieldset>
     """
   end
 
   # All other inputs text, datetime-local, url, password, etc. are handled here...
   def input(assigns) do
     ~H"""
-    <div class="fieldset mb-2">
+    <.fieldset fieldset_class={@fieldset_class}>
       <label>
         <span :if={@label} class="label mb-1">{@label}</span>
         <input
@@ -291,6 +292,14 @@ defmodule ElixirGistWeb.CoreComponents do
         />
       </label>
       <.error :for={msg <- @errors}>{msg}</.error>
+    </.fieldset>
+    """
+  end
+
+  defp fieldset(assigns) do
+    ~H"""
+    <div class={["fieldset mb-2", @fieldset_class]}>
+      {render_slot(@inner_block)}
     </div>
     """
   end
