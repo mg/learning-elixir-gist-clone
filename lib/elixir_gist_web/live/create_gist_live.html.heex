@@ -11,6 +11,16 @@
         this.el.addEventListener("scroll", () => {
           lineNumbersText.scrollTop = this.el.scrollTop
         })
+
+        this.el.addEventListener("keydown", (e) => {
+          if (e.key === "Tab") {
+            e.preventDefault()
+            const start = this.el.selectionStart
+            const end = this.el.selectionEnd
+            this.el.value = this.el.value.substring(0, start) + "\t" + this.el.value.substring(end)
+            this.el.selectionStart = this.el.selectionEnd = start + 1
+          }
+        })
         
         this.handleEvent("clear-textareas", () => {
           this.el.value = ""
@@ -48,7 +58,7 @@
       />
       <div id="gist-wrapper" class="flex w-full border" phx-update="ignore">
         <div class="fieldset mb-2">
-          <textarea id="line-numbers" class="py-4" readonly>
+          <textarea id="line-numbers" class="py-4" readonly tabindex="-1">
             <%= "1\n" %>
           </textarea>
         </div>
