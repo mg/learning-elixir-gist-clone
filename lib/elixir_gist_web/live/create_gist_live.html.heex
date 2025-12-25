@@ -2,4 +2,27 @@
   <div class="em-gradient flex items-center justify-center">
     <h1 class="text-4xl font-bold text-white">Share Elixir code, notes, and snippets.</h1>
   </div>
+
+  <.form for={@form}>
+    <div class="justify-center px-28 w-full space-y-4 mb-10">
+      <.input field={@form[:description]} placeholder="Gist description..." autocomplete="off" />
+      <.input
+        field={@form[:name]}
+        placeholder="Filename including extenesion..."
+        autocomplete="off"
+      />
+      <.input
+        type="textarea"
+        field={@form[:markup_text]}
+        placeholder="Insert code..."
+        spellcheck="false"
+        autocomplete="off"
+        class="h-[300px] w-full border p-4 resize-none"
+      />
+
+      <div class="flex justify-end">
+        <.button variant="primary" phx-disable-with="Creating...">Create Gist</.button>
+      </div>
+    </div>
+  </.form>
 </Layouts.app>
