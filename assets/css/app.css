@@ -114,3 +114,11 @@
   background: linear-gradient(to bottom, #00b09b, #96c93d);
   height: 225px;
 }
+
+#line-numbers {
+  @apply text-xs h-[300px] w-[54px] text-right overflow-hidden resize-none;
+}
+
+#line-numbers:focus {
+  @apply focus:outline-none focus:border-white focus:ring-0;
+}
