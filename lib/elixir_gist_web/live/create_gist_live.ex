@@ -13,4 +13,33 @@ defmodule ElixirGistWeb.CreateGistLive do
 
     {:ok, socket}
   end
+
+  @impl true
+  def handle_event(
+        "create",
+        %{
+          "gist" =>
+            %{"description" => _description, "name" => _name, "markup_text" => _markup_text} =
+              params
+        },
+        socket
+      ) do
+    case Gists.create_gist(socket.assigns.current_scope.user, params) do
+      {:ok, _gist} ->
+        changeset = Gists.change_gist(%Gist{})
+        {:noreply, assign(socket, :form, to_form(changeset))}
+
+      {:error, changeset} ->
+        {:noreply, assign(socket, :form, to_form(changeset))}
+    end
+  end
+
+  def handle_event("validate", %{"gist" => params}, socket) do
+    changeset =
+      %Gist{}
+      |> Gists.change_gist(params)
+      |> Map.put(:action, :validate)
+
+    {:noreply, assign(socket, :form, to_form(changeset))}
+  end
 end

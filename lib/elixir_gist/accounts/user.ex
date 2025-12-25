@@ -11,6 +11,8 @@ defmodule ElixirGist.Accounts.User do
     field :confirmed_at, :utc_datetime
     field :authenticated_at, :utc_datetime, virtual: true
 
+    has_many :gists, ElixirGist.Gists.Gist
+
     timestamps(type: :utc_datetime)
   end
 
