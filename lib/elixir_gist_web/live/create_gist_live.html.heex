@@ -2,21 +2,26 @@
   <script :type={Phoenix.LiveView.ColocatedHook} name=".LineNumbers">
     export default {
       mounted() {
+        const lineNumbersText = document.querySelector("#line-numbers")
+
         this.el.addEventListener("input", () => {
           this.updateLineNumbers()
         })
 
         this.el.addEventListener("scroll", () => {
-          const lineNumbersText = document.querySelector("#line-numbers")
           lineNumbersText.scrollTop = this.el.scrollTop
         })
+        
+        this.handleEvent("clear-textareas", () => {
+          this.el.value = ""
+          lineNumbersText.value = "1\n"
+        })
+
         this.updateLineNumbers()
       },
 
       updateLineNumbers() {
         const lineNumbersText = document.querySelector("#line-numbers")
-        if(!lineNumbersText) return
-
         const lines = this.el.value.split("\n")
         lineNumbersText.value = lines.map((_, index) => index + 1).join("\n") + "\n"
       },
@@ -41,7 +46,7 @@
         autocomplete="off"
         phx-debounce="blur"
       />
-      <div id="gist-wrapper" class="flex w-full border w-full" phx-update="ignore">
+      <div id="gist-wrapper" class="flex w-full border" phx-update="ignore">
         <div class="fieldset mb-2">
           <textarea id="line-numbers" class="py-4" readonly>
             <%= "1\n" %>
