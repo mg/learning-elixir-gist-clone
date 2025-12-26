@@ -70,7 +70,7 @@ defmodule ElixirGist.Gists do
 
   """
   def update_gist(user, attrs) do
-    gist = Repo.get!(Gist, attrs.id)
+    gist = Repo.get!(Gist, attrs["id"])
 
     if user.id == gist.user_id do
       gist

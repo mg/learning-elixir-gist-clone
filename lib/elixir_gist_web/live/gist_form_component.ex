@@ -53,6 +53,7 @@ defmodule ElixirGistWeb.GistFormComponent do
 
       <.form for={@form} phx-submit="create" phx-change="validate" phx-target={@myself}>
         <div class="justify-center px-28 w-full space-y-4 mb-10">
+          <input type="hidden" name="gist[id]" value={@id} />
           <.input
             field={@form[:description]}
             placeholder="Gist description..."
@@ -109,7 +110,7 @@ defmodule ElixirGistWeb.GistFormComponent do
   end
 
   def handle_event("create", %{"gist" => params}, socket) do
-    if is_nil(params["id"]) do
+    if params["id"] == :new do
       create_gist(params, socket)
     else
       update_gist(params, socket)
@@ -135,7 +136,7 @@ defmodule ElixirGistWeb.GistFormComponent do
         {:noreply,
          socket
          |> put_flash(:info, "Gist #{gist.name} updated successfully.")
-         |> push_patch(to: ~p"/gist?#{[id: gist]}")}
+         |> push_navigate(to: ~p"/gist?#{[id: gist]}")}
 
       {:error, :unauthorized} ->
         {:noreply, socket |> put_flash(:error, "You are not authorized to edit this gist.")}
