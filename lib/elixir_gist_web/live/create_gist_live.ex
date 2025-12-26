@@ -25,10 +25,11 @@ defmodule ElixirGistWeb.CreateGistLive do
         socket
       ) do
     case Gists.create_gist(socket.assigns.current_scope.user, params) do
-      {:ok, _gist} ->
+      {:ok, gist} ->
         push_event(socket, "clear-textareas", %{})
         changeset = Gists.change_gist(%Gist{})
-        {:noreply, assign(socket, :form, to_form(changeset))}
+        socket = assign(socket, :form, to_form(changeset))
+        {:noreply, push_navigate(socket, to: ~p"/gist?#{[id: gist]}")}
 
       {:error, changeset} ->
         {:noreply, assign(socket, :form, to_form(changeset))}

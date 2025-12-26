@@ -1,0 +1,7 @@
+<Layouts.app flash={@flash} current_scope={@current_scope}>
+  <%= if @gist do %>
+    {@gist.markup_text}
+  <% else %>
+    No gist
+  <% end %>
+</Layouts.app>
