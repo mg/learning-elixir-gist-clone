@@ -7,6 +7,7 @@ defmodule ElixirGist.Gists do
   alias ElixirGist.Repo
 
   alias ElixirGist.Gists.Gist
+  alias ElixirGist.Accounts.User
 
   @doc """
   Returns the list of gists.
@@ -86,8 +87,15 @@ defmodule ElixirGist.Gists do
       {:error, %Ecto.Changeset{}}
 
   """
-  def delete_gist(%Gist{} = gist) do
-    Repo.delete(gist)
+  def delete_gist(%User{} = user, gist_id) do
+    gist = Repo.get!(Gist, gist_id)
+
+    if user.id == gist.user_id do
+      Repo.delete(gist)
+      {:ok, gist}
+    else
+      {:error, :unauthorized}
+    end
   end
 
   @doc """
@@ -147,8 +155,8 @@ defmodule ElixirGist.Gists do
 
   """
   def create_saved_gist(user, attrs) do
-  user
-  |> Ecto.build_assoc(:saved_gists)
+    user
+    |> Ecto.build_assoc(:saved_gists)
     |> SavedGist.changeset(attrs)
     |> Repo.insert()
   end

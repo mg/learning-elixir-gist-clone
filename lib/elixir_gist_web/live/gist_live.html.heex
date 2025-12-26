@@ -30,6 +30,19 @@
     }
   }
 </script>
+<script :type={Phoenix.LiveView.ColocatedHook} name=".CopyToClipboard">
+  export default {
+    mounted() {
+      this.el.addEventListener("click", e => {
+        const textToCopy = this.el.getAttribute("data-clipboard-gist")
+        if (textToCopy) {
+          navigator.clipboard.writeText(textToCopy)
+        }
+      })
+    }
+  }
+</script>
+
 <Layouts.app flash={@flash} current_scope={@current_scope}>
   <%= if @gist do %>
     <div class="em-gradient flex flex-row items-center justify-center p-4">
@@ -53,9 +66,18 @@
           {@gist.name}
         </div>
         <div>
-          <button class="btn px-1 mx-1" phx-click="delete"><.icon name="hero-trash" /></button>
-          <button class="btn px-1 mx-1" phx-click="edit"><.icon name="hero-pencil" /></button>
-          <button class="btn px-1 mx-1" phx-click="copy">
+          <%= if @current_scope.user.id == @gist.user_id do %>
+            <button class="btn px-1 mx-1" phx-click="delete" phx-value-id={@gist.id}>
+              <.icon name="hero-trash" />
+            </button>
+            <button class="btn px-1 mx-1" phx-click="edit"><.icon name="hero-pencil" /></button>
+          <% end %>
+          <button
+            id="copy"
+            class="btn px-1 mx-1"
+            phx-hook=".CopyToClipboard"
+            data-clipboard-gist={@gist.markup_text}
+          >
             <.icon name="hero-document-duplicate" />
           </button>
         </div>
