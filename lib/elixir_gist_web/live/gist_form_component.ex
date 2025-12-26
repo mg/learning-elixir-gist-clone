@@ -5,15 +5,9 @@ defmodule ElixirGistWeb.GistFormComponent do
   alias ElixirGist.{Gists, Gists.Gist}
 
   def mount(socket) do
-    socket =
-      assign(
-        socket,
-        form: to_form(Gists.change_gist(%Gist{}))
-      )
-
     {:ok, socket}
   end
-  
+
   @impl true
   def render(assigns) do
     ~H"""
@@ -92,7 +86,11 @@ defmodule ElixirGistWeb.GistFormComponent do
           </div>
 
           <div class="flex justify-end">
-            <.button variant="primary" phx-disable-with="Creating...">Create Gist</.button>
+            <%= if @id == :new do %>
+              <.button variant="primary" phx-disable-with="Creating...">Create Gist</.button>
+            <% else %>
+              <.button variant="primary" phx-disable-with="Updating...">Update Gist</.button>
+            <% end %>
           </div>
         </div>
       </.form>
@@ -101,15 +99,24 @@ defmodule ElixirGistWeb.GistFormComponent do
   end
 
   @impl true
-  def handle_event(
-        "create",
-        %{
-          "gist" =>
-            %{"description" => _description, "name" => _name, "markup_text" => _markup_text} =
-              params
-        },
-        socket
-      ) do
+  def handle_event("validate", %{"gist" => params}, socket) do
+    changeset =
+      %Gist{}
+      |> Gists.change_gist(params)
+      |> Map.put(:action, :validate)
+
+    {:noreply, assign(socket, :form, to_form(changeset))}
+  end
+
+  def handle_event("create", %{"gist" => params}, socket) do
+    if is_nil(params["id"]) do
+      create_gist(params, socket)
+    else
+      update_gist(params, socket)
+    end
+  end
+
+  defp create_gist(params, socket) do
     case Gists.create_gist(socket.assigns.current_user, params) do
       {:ok, gist} ->
         push_event(socket, "clear-textareas", %{})
@@ -122,12 +129,16 @@ defmodule ElixirGistWeb.GistFormComponent do
     end
   end
 
-  def handle_event("validate", %{"gist" => params}, socket) do
-    changeset =
-      %Gist{}
-      |> Gists.change_gist(params)
-      |> Map.put(:action, :validate)
+  defp update_gist(params, socket) do
+    case Gists.update_gist(socket.assigns.current_user, params) do
+      {:ok, gist} ->
+        {:noreply,
+         socket
+         |> put_flash(:info, "Gist #{gist.name} updated successfully.")
+         |> push_patch(to: ~p"/gist?#{[id: gist]}")}
 
-    {:noreply, assign(socket, :form, to_form(changeset))}
+      {:error, :unauthorized} ->
+        {:noreply, socket |> put_flash(:error, "You are not authorized to edit this gist.")}
+    end
   end
 end

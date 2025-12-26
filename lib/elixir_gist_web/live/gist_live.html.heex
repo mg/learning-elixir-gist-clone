@@ -42,6 +42,25 @@
     }
   }
 </script>
+<script :type={Phoenix.LiveView.ColocatedHook} name=".ToggleEdit">
+  export default {
+    mounted() {
+      this.el.addEventListener("click", e => {
+        const editSection = document.getElementById("edit-section")
+        const syntaxSection = document.getElementById("syntax-section")
+
+        if (editSection.style.display === "block") {
+          editSection.style.display = "none"
+          syntaxSection.style.display = "block"
+        } else {
+          editSection.style.display = "block"
+          syntaxSection.style.display = "none"
+        }
+      })
+    }
+  }
+</script>
+
 
 <Layouts.app flash={@flash} current_scope={@current_scope}>
   <%= if @gist do %>
@@ -60,34 +79,40 @@
       </div>
     </div>
 
-    <div class="flex justify-center px-28 w-full">
-      <div class="flex w-full p-2 items-center justify-between">
-        <div>
-          {@gist.name}
-        </div>
-        <div>
-          <%= if @current_scope.user.id == @gist.user_id do %>
-            <button class="btn px-1 mx-1" phx-click="delete" phx-value-id={@gist.id}>
-              <.icon name="hero-trash" />
+    <div id="edit-section" style="display: none;">
+      <.live_component module={GistFormComponent} id={@gist.id} form={to_form(Gists.change_gist(@gist))} current_user={@current_scope.user} />
+    </div>
+
+    <div id="syntax-section" style="display: block;">
+      <div class="flex justify-center px-28 w-full">
+        <div class="flex w-full p-2 items-center justify-between">
+          <div>
+            {@gist.name}
+          </div>
+          <div>
+            <%= if @current_scope.user.id == @gist.user_id do %>
+              <button class="btn px-1 mx-1" phx-click="delete" phx-value-id={@gist.id}>
+                <.icon name="hero-trash" />
+              </button>
+              <button id="copy" class="btn px-1 mx-1" phx-hook=".ToggleEdit"><.icon name="hero-pencil" /></button>
+            <% end %>
+            <button
+              id="copy"
+              class="btn px-1 mx-1"
+              phx-hook=".CopyToClipboard"
+              data-clipboard-gist={@gist.markup_text}
+            >
+              <.icon name="hero-document-duplicate" />
             </button>
-            <button class="btn px-1 mx-1" phx-click="edit"><.icon name="hero-pencil" /></button>
-          <% end %>
-          <button
-            id="copy"
-            class="btn px-1 mx-1"
-            phx-hook=".CopyToClipboard"
-            data-clipboard-gist={@gist.markup_text}
-          >
-            <.icon name="hero-document-duplicate" />
-          </button>
+          </div>
         </div>
       </div>
+      <pre>
+        <code id="code" class="language-elixir" phx-hook=".SyntaxHighlighting" data-name={@gist.name}>
+          {@gist.markup_text} 
+        </code>
+      </pre>
     </div>
-    <pre>
-      <code id="code" class="language-elixir" phx-hook=".SyntaxHighlighting" data-name={@gist.name}>
-        {@gist.markup_text} 
-      </code>
-    </pre>
   <% else %>
     No gist
   <% end %>
