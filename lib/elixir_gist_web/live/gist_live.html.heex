@@ -1,6 +1,42 @@
+<script :type={Phoenix.LiveView.ColocatedHook} name=".SyntaxHighlighting">
+  export default {
+    mounted() {
+      const name =this.el.getAttribute("data-name")
+      if(name) {
+        this.el.className.replace(/language-\S+/g, "")
+        this.el.classList.add(`language-${this.getSyntaxType(name)}`)
+        hljs.highlightElement(this.el)
+      }
+    },
+
+    getSyntaxType(name) {
+      const extension = name.split(".").pop()
+      switch (extension) {
+        case "txt":
+          return "text"
+        case "ex":
+          return "elixir"
+        case "json":
+          return "json"
+        case "html":
+          return "html"
+        case "heex":
+          return "heex"
+        case "js":
+          return "javascript"
+        default:
+          return "elixir"
+      }
+    }
+  }
+</script>
 <Layouts.app flash={@flash} current_scope={@current_scope}>
   <%= if @gist do %>
-    {@gist.markup_text}
+    <pre>
+      <code id="code" class="language-elixir" phx-hook=".SyntaxHighlighting" data-name={@gist.name}>
+        <%= @gist.markup_text %>
+      </code>
+    </pre>
   <% else %>
     No gist
   <% end %>

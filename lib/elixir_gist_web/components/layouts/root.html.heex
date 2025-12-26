@@ -7,6 +7,10 @@
     <.live_title default="ElixirGist" suffix=" · Elixir Gist">
       {assigns[:page_title] || "Home"}
     </.live_title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css"
+    />
     <link phx-track-static rel="stylesheet" href={~p"/assets/css/app.css"} />
     <script defer phx-track-static type="text/javascript" src={~p"/assets/js/app.js"}>
     </script>
