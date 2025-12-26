@@ -32,9 +32,38 @@
 </script>
 <Layouts.app flash={@flash} current_scope={@current_scope}>
   <%= if @gist do %>
+    <div class="em-gradient flex flex-row items-center justify-center p-4">
+      <div class="flex justify-between w-full px-4">
+        <div class="flex items-center ml-10">
+          <div class="flex flex-col">
+            <div>{@current_scope.user.email} / {@gist.name}</div>
+            <div>{@gist.updated_at}</div>
+            <p>{@gist.description}</p>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center mr-10">
+        <button class="btn">Save</button>
+      </div>
+    </div>
+
+    <div class="flex justify-center px-28 w-full">
+      <div class="flex w-full p-2 items-center justify-between">
+        <div>
+          {@gist.name}
+        </div>
+        <div>
+          <button class="btn px-1 mx-1" phx-click="delete"><.icon name="hero-trash" /></button>
+          <button class="btn px-1 mx-1" phx-click="edit"><.icon name="hero-pencil" /></button>
+          <button class="btn px-1 mx-1" phx-click="copy">
+            <.icon name="hero-document-duplicate" />
+          </button>
+        </div>
+      </div>
+    </div>
     <pre>
       <code id="code" class="language-elixir" phx-hook=".SyntaxHighlighting" data-name={@gist.name}>
-        <%= @gist.markup_text %>
+        {@gist.markup_text} 
       </code>
     </pre>
   <% else %>
