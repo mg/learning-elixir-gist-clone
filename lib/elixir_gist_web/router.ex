@@ -54,6 +54,7 @@ defmodule ElixirGistWeb.Router do
       on_mount: [{ElixirGistWeb.UserAuth, :require_authenticated}] do
       live "/create", CreateGistLive
       live "/gist", GistLive
+      live "/all", AllGistsLive
       live "/users/settings", UserLive.Settings, :edit
       live "/users/settings/confirm-email/:token", UserLive.Settings, :confirm_email
     end

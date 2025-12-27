@@ -43,7 +43,7 @@ defmodule ElixirGistWeb.Layouts do
           </a>
         </li>
         <li><input type="text" placeholder="Search..." class="input" /></li>
-        <li><button class="btn">All gists</button></li>
+        <li><.link class="link-big" href={~p"/all"}>All gists</.link></li>
       </ul>
       <div>
         <div class="dropdown dropdown-end">
