@@ -53,7 +53,8 @@ defmodule ElixirGistWeb.GistFormComponent do
 
       <.form for={@form} phx-submit="create" phx-change="validate" phx-target={@myself}>
         <div class="justify-center px-28 w-full space-y-4 mb-10">
-          <input type="hidden" name="gist[id]" value={@id} />
+          <!-- <input type="hidden" name="gist[id]" value={@id} /> -->
+          <.input type="hidden" field={@form[:id]} value={@id} />
           <.input
             field={@form[:description]}
             placeholder="Gist description..."
@@ -69,21 +70,23 @@ defmodule ElixirGistWeb.GistFormComponent do
           <div id="gist-wrapper" class="flex w-full border" phx-update="ignore">
             <div class="fieldset mb-2">
               <textarea id="line-numbers" class="py-4" readonly tabindex="-1">
-            <%= "1\n" %>
-          </textarea>
+                <%= "1\n" %>
+              </textarea>
             </div>
-            <.input
-              id="gist-textarea"
-              phx-hook=".LineNumbers"
-              type="textarea"
-              field={@form[:markup_text]}
-              placeholder="Insert code..."
-              spellcheck="false"
-              autocomplete="off"
-              class="h-[300px] w-full resize-none p-4 focus:ring-0 focus:outline-none"
-              fieldset_class="w-full"
-              phx-debounce="blur"
-            />
+
+            <div class="flex-grow">
+              <.input
+                id="gist-textarea"
+                phx-hook=".LineNumbers"
+                type="textarea"
+                field={@form[:markup_text]}
+                placeholder="Insert code..."
+                spellcheck="false"
+                autocomplete="off"
+                class="h-[300px] w-full resize-none p-4 focus:ring-0 focus:outline-none"
+                phx-debounce="blur"
+              />
+            </div>
           </div>
 
           <div class="flex justify-end">
